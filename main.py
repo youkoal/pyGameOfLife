@@ -1,27 +1,14 @@
-# import sys
+import sys
 # import os
 
 # parent_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 # sys.path.append(parent_dir)
 
+import MainWindow
 import cell as cell
 from time import sleep
 
-# import sys
-# from PySide6.QtWidgets import *
-# from PySide6.QtCore import *
-# from PySide6.QtGui import *
 
-
-# class MainWindow(QMainWindow):
-#     def __init__(self):
-#         super().__init__()
-
-#         self.setWindowTitle("My App")
-#         button = QPushButton("Press Me!")
-
-#         # Set the central widget of the Window.
-#         self.setCentralWidget(button)
 
 
 class board:
@@ -37,9 +24,24 @@ class board:
 
 
 
-        # app = QApplication(sys.argv)
-        # window = MainWindow()
-        # window.show()
+    def open_window(self):
+        app = MainWindow.QApplication(sys.argv)
+        window = MainWindow.MainWindow()
+        window.setup_grid(self.cells)
+        window.set_board(self)  # Pass the board instance to MainWindow
+        window.show()
+
+        def update():
+            self.set_next_state()
+            window.update_grid(self.cells)
+
+        timer = MainWindow.QTimer()
+        timer.timeout.connect(update)
+        timer.start(100)  # Update every 100 ms
+
+        window.set_timer(timer)  # Pass timer to MainWindow for play/pause
+
+        sys.exit(app.exec())
         # app.exec()
 
 
@@ -133,7 +135,9 @@ board.cells[41][43].alive = True
 board.cells[42][43].alive = True
 board.cells[43][42].alive = True
 
-board.add_alean_cells(120)
+board.add_alean_cells(220)
+
+board.open_window()
 
 
 
@@ -141,19 +145,19 @@ board.add_alean_cells(120)
 
 
 
-board.print_board()
-# board.set_next_state()
 # board.print_board()
+# # board.set_next_state()
+# # board.print_board()
 
-try:
-    while True:
-        sleep(0.1)
-        board.print_board()
-        # print("="*(3*5))
-        board.set_next_state()
-except KeyboardInterrupt:
-    print("Exiting the Game of Life.")
+# try:
+#     while True:
+#         sleep(0.1)
+#         board.print_board()
+#         # print("="*(3*5))
+#         board.set_next_state()
+# except KeyboardInterrupt:
+#     print("Exiting the Game of Life.")
 
-        
- 
+
+
 
