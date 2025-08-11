@@ -51,13 +51,33 @@ class MainWindow(QMainWindow):
         button_layout.addWidget(self.speed_slider_label)
 
         # Main layout: buttons on top, grid below
-        layout = QVBoxLayout()
-        layout.addLayout(button_layout)
-        layout.addLayout(self.grid)
+        central_layout = QVBoxLayout()
+        central_layout.addLayout(button_layout)
+        central_layout.addLayout(self.grid)
+
+        
+
+        # add a right panel for custom form on the fly
+        self.right_panel = QFrame()
+        self.right_panel.setFrameShape(QFrame.StyledPanel)
+        right_layout = QVBoxLayout()
+        right_layout.addWidget(QLabel("Right Panel (Custom Form)"))
+        right_layout.addStretch()
+        self.right_panel.setLayout(right_layout)
+        
+
+        main_layout = QHBoxLayout()
+        main_layout.addLayout(central_layout)
+        main_layout.addWidget(self.right_panel)
+
+
+
+
+
 
         main_widget = QWidget()
         main_widget.setStyleSheet("background-color: black; color: white;")
-        main_widget.setLayout(layout)
+        main_widget.setLayout(main_layout)
         self.setCentralWidget(main_widget)
 
         self.timer = None
@@ -74,6 +94,7 @@ class MainWindow(QMainWindow):
                 row_labels.append(label)
             self.cell_labels.append(row_labels)
 
+
     def update_grid(self, cells):
         for x in range(len(cells)):
             for y in range(len(cells[x])):
@@ -81,13 +102,9 @@ class MainWindow(QMainWindow):
                 label.setText(cells[x][y].toString())
                 label.setFixedSize(16, 16)  # Make cells square for visible radius
                 if cells[x][y].alive:
-                    label.setStyleSheet(
-                        "background-color: white; color: white; border: 0; border-radius: 8px;"
-                    )
+                    label.setStyleSheet("background-color: white; color: white; border: 0; border-radius: 8px;")
                 else:
-                    label.setStyleSheet(
-                        "background-color: black; color: white; border:0; border-radius: 8px;"
-                    )
+                    label.setStyleSheet("background-color: black; color: white; border:0; border-radius: 8px;")
 
     def set_timer(self, timer):
         self.timer = timer

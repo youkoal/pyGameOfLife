@@ -1,8 +1,4 @@
 import sys
-# import os
-
-# parent_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-# sys.path.append(parent_dir)
 
 import MainWindow
 import cell as cell
@@ -111,30 +107,8 @@ class board:
 
 
 board = board(50, 50)
-board.cells[11][11].alive = True
-board.cells[11][12].alive = True
-board.cells[11][13].alive = True
-board.cells[12][13].alive = True
-board.cells[13][12].alive = True
 
-board.cells[21][21].alive = True
-board.cells[21][22].alive = True
-board.cells[21][23].alive = True
-board.cells[22][23].alive = True
-board.cells[23][22].alive = True
-
-board.cells[31][31].alive = True
-board.cells[31][32].alive = True
-board.cells[31][33].alive = True
-board.cells[32][33].alive = True
-board.cells[33][32].alive = True
-
-board.cells[41][41].alive = True
-board.cells[41][42].alive = True
-board.cells[41][43].alive = True
-board.cells[42][43].alive = True
-board.cells[43][42].alive = True
-
+board.add_alean_cells(220)
 board.add_alean_cells(220)
 
 board.open_window()
